@@ -1,3 +1,6 @@
+bash
+
+cat > /mnt/user-data/outputs/lucia-hazota.html << 'HTMLEOF'
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -7,576 +10,698 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --cream: #F7F4EF;
-    --warm-white: #FDFCF9;
-    --charcoal: #1C1C1A;
-    --mid: #6B6862;
-    --light-mid: #A8A59F;
-    --rule: #E0DDD7;
-    --accent: #B08D6A;
-    --accent-light: #E8DDD0;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--warm-white);
-    color: var(--charcoal);
-    font-family: 'Inter', sans-serif;
-    font-weight: 300;
-    font-size: 15px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.2rem 3rem;
-    background: rgba(253, 252, 249, 0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 0.5px solid var(--rule);
-  }
-
-  .nav-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 400;
-    font-size: 1.15rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--charcoal);
-    text-decoration: none;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2.4rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    text-decoration: none;
-    font-size: 0.78rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--mid);
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--charcoal); }
-
-  .nav-cta {
-    font-size: 0.78rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    text-decoration: none;
-    border-bottom: 0.5px solid var(--accent);
-    padding-bottom: 1px;
-    transition: opacity 0.2s;
-  }
-
-  .nav-cta:hover { opacity: 0.7; }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding-top: 72px;
-  }
-
-  .hero-left {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 5rem 3rem 5rem 3rem;
-    background: var(--warm-white);
-  }
-
-  .hero-eyebrow {
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 2rem;
-  }
-
-  .hero-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: clamp(3rem, 5vw, 4.8rem);
-    line-height: 1.05;
-    letter-spacing: -0.01em;
-    color: var(--charcoal);
-    margin-bottom: 1.8rem;
-  }
-
-  .hero-title em {
-    font-style: italic;
-    color: var(--accent);
-  }
-
-  .hero-sub {
-    font-size: 0.92rem;
-    line-height: 1.8;
-    color: var(--mid);
-    max-width: 360px;
-    margin-bottom: 3rem;
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 1.2rem;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    display: inline-block;
-    padding: 0.85rem 2rem;
-    background: var(--charcoal);
-    color: var(--warm-white);
-    font-size: 0.78rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: background 0.2s;
-  }
-
-  .btn-primary:hover { background: var(--accent); }
-
-  .btn-ghost {
-    display: inline-block;
-    font-size: 0.78rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--mid);
-    text-decoration: none;
-    border-bottom: 0.5px solid var(--rule);
-    padding-bottom: 2px;
-    transition: color 0.2s, border-color 0.2s;
-  }
-
-  .btn-ghost:hover { color: var(--charcoal); border-color: var(--charcoal); }
-
-  .hero-right {
-    background: var(--cream);
-    position: relative;
-    overflow: hidden;
-    min-height: 500px;
-  }
-
-  .hero-right img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-  }
-
-  .hero-scroll-hint {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--mid);
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    text-decoration: none;
-    animation: nudge 2.2s ease-in-out infinite;
-  }
-
-  .hero-scroll-hint svg { width: 16px; height: 16px; }
-
-  @keyframes nudge {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(6px); }
-  }
-
-  /* DIVIDER */
-  .rule-section {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 0 3rem;
-    margin: 4rem 0;
-  }
-
-  .rule-line { flex: 1; height: 0.5px; background: var(--rule); }
-
-  .rule-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--light-mid);
-    white-space: nowrap;
-  }
-
-  /* ABOUT */
-  .about {
-    padding: 6rem 3rem;
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 4rem;
-    align-items: start;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .about-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--accent);
-    padding-top: 0.4rem;
-  }
-
-  .about-text h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: clamp(1.8rem, 3vw, 2.6rem);
-    line-height: 1.2;
-    color: var(--charcoal);
-    margin-bottom: 1.5rem;
-  }
-
-  .about-text h2 em { font-style: italic; color: var(--accent); }
-
-  .about-text p {
-    color: var(--mid);
-    font-size: 0.92rem;
-    line-height: 1.9;
-    margin-bottom: 1rem;
-  }
-
-  /* SERVIZI */
-  .services {
-    background: var(--cream);
-    padding: 6rem 3rem;
-  }
-
-  .services-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 3.5rem;
-    border-bottom: 0.5px solid var(--rule);
-    padding-bottom: 1.5rem;
-  }
-
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    color: var(--charcoal);
-  }
-
-  .section-count {
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
-    color: var(--light-mid);
-  }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 0;
-  }
-
-  .service-item {
-    padding: 2.5rem 2rem;
-    border-right: 0.5px solid var(--rule);
-    border-bottom: 0.5px solid var(--rule);
-  }
-
-  .service-item:last-child { border-right: none; }
-
-  .service-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.5rem;
-    font-weight: 300;
-    color: var(--accent-light);
-    line-height: 1;
-    margin-bottom: 1rem;
-  }
-
-  .service-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.25rem;
-    font-weight: 400;
-    color: var(--charcoal);
-    margin-bottom: 0.8rem;
-  }
-
-  .service-desc {
-    font-size: 0.85rem;
-    color: var(--mid);
-    line-height: 1.75;
-  }
-
-  /* GALLERY */
-  .gallery {
-    padding: 6rem 3rem;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .gallery-scroll-wrap {
-    position: relative;
-    margin-top: 3rem;
-  }
-
-  .gallery-track {
-    display: flex;
-    gap: 1.2rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 1.2rem;
-    scrollbar-width: none;
-  }
-
-  .gallery-track::-webkit-scrollbar { display: none; }
-
-  .gallery-item {
-    flex: 0 0 auto;
-    scroll-snap-align: start;
-    position: relative;
-    border-radius: 0;
-  }
-
-  .gallery-item img {
-    display: block;
-    height: 340px;
-    width: auto;
-    object-fit: cover;
-    object-position: center;
-    min-width: 220px;
-    max-width: 480px;
-    background: var(--cream);
-  }
-
-  .gallery-item-label {
-    position: absolute;
-    bottom: 0; left: 0;
-    background: rgba(28, 28, 26, 0.55);
-    color: rgba(253, 252, 249, 0.85);
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    padding: 0.35rem 0.7rem;
-  }
-
-  .gallery-arrows {
-    display: flex;
-    gap: 0.8rem;
-    margin-top: 1.5rem;
-  }
-
-  .gallery-btn {
-    width: 40px;
-    height: 40px;
-    border: 0.5px solid var(--rule);
-    background: transparent;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--mid);
-    transition: border-color 0.2s, color 0.2s;
-    padding: 0;
-  }
-
-  .gallery-btn:hover { border-color: var(--charcoal); color: var(--charcoal); }
-
-  .gallery-btn svg { width: 16px; height: 16px; pointer-events: none; }
-
-  /* CONTATTI */
-  .contact {
-    background: var(--charcoal);
-    padding: 6rem 3rem;
-    color: var(--warm-white);
-  }
-
-  .contact-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-    align-items: start;
-  }
-
-  .contact-left h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-    color: var(--warm-white);
-  }
-
-  .contact-left h2 em { font-style: italic; color: var(--accent); }
-
-  .contact-left p {
-    font-size: 0.9rem;
-    color: var(--light-mid);
-    line-height: 1.8;
-    margin-bottom: 2rem;
-  }
-
-  .contact-details {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-  }
-
-  .contact-row {
-    display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-    border-top: 0.5px solid rgba(255,255,255,0.08);
-    padding-top: 1.2rem;
-  }
-
-  .contact-row-label {
-    font-size: 0.68rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--light-mid);
-    min-width: 80px;
-    padding-top: 2px;
-  }
-
-  .contact-row-val {
-    font-size: 0.92rem;
-    color: rgba(253,252,249,0.85);
-  }
-
-  .contact-row-val a {
-    color: rgba(253,252,249,0.85);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .contact-row-val a:hover { color: var(--accent); }
-
-  .contact-social {
-    display: flex;
-    gap: 1.2rem;
-    margin-top: 2.5rem;
-  }
-
-  .social-link {
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--light-mid);
-    text-decoration: none;
-    border-bottom: 0.5px solid rgba(255,255,255,0.15);
-    padding-bottom: 2px;
-    transition: color 0.2s, border-color 0.2s;
-  }
-
-  .social-link:hover { color: var(--accent); border-color: var(--accent); }
-
-  .contact-map {
-    border: 0.5px solid rgba(255,255,255,0.1);
-    overflow: hidden;
-    height: 280px;
-  }
-
-  .contact-map iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    filter: grayscale(1) contrast(0.85) brightness(0.9);
-  }
-
-  /* FOOTER */
-  footer {
-    background: var(--charcoal);
-    border-top: 0.5px solid rgba(255,255,255,0.06);
-    padding: 2rem 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .footer-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.9rem;
-    letter-spacing: 0.1em;
-    color: var(--light-mid);
-  }
-
-  .footer-copy {
-    font-size: 0.72rem;
-    color: rgba(255,255,255,0.25);
-    letter-spacing: 0.08em;
-  }
-
-  /* RESPONSIVE */
-  @media (max-width: 900px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
-
-    .hero { grid-template-columns: 1fr; min-height: auto; }
-    .hero-left { padding: 4rem 1.5rem 2.5rem; }
-    .hero-right { min-height: 55vw; }
-
-    .rule-section { padding: 0 1.5rem; }
-
-    .about {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      padding: 4rem 1.5rem;
-    }
-
-    .services { padding: 4rem 1.5rem; }
-    .services-grid { grid-template-columns: 1fr 1fr; }
-    .service-item:nth-child(2n) { border-right: none; }
-
-    .gallery { padding: 4rem 1.5rem; }
-
-    .contact { padding: 4rem 1.5rem; }
-    .contact-inner {
-      grid-template-columns: 1fr;
-      gap: 3rem;
-    }
-
-    footer {
-      padding: 1.5rem;
-      flex-direction: column;
-      gap: 0.6rem;
-      text-align: center;
-    }
-  }
-
-  @media (max-width: 540px) {
-    .hero-title { font-size: 2.4rem; }
-    .services-grid { grid-template-columns: 1fr; }
-    .service-item { border-right: none; }
-    .gallery-item img { height: 260px; }
-  }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #F7F4EF;
+  --warm-white: #FDFCF9;
+  --charcoal: #1C1C1A;
+  --mid: #4A4845;
+  --light-mid: #8A8780;
+  --rule: #D8D5CF;
+  --accent: #B08D6A;
+  --accent-light: #E8DDD0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--warm-white);
+  color: var(--charcoal);
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 2.5rem;
+  background: rgba(253,252,249,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 0.5px solid var(--rule);
+}
+
+.nav-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mid);
+  transition: color 0.2s;
+  font-weight: 400;
+}
+
+.nav-links a:hover { color: var(--charcoal); }
+
+.nav-cta {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 0.5px solid var(--accent);
+  padding-bottom: 1px;
+  transition: opacity 0.2s;
+  font-weight: 500;
+}
+
+.nav-cta:hover { opacity: 0.7; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 60px;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3.5rem 3rem 3.5rem 2.5rem;
+  background: var(--warm-white);
+}
+
+.hero-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.4rem;
+  font-weight: 500;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(2.8rem, 4.5vw, 4.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--charcoal);
+  margin-bottom: 1.4rem;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 0.96rem;
+  line-height: 1.85;
+  color: var(--mid);
+  max-width: 380px;
+  margin-bottom: 1.8rem;
+  font-weight: 400;
+}
+
+/* STATS nel hero */
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2.2rem;
+  padding: 1.2rem 0;
+  border-top: 0.5px solid var(--rule);
+  border-bottom: 0.5px solid var(--rule);
+}
+
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 300;
+  color: var(--charcoal);
+  line-height: 1;
+  display: block;
+}
+
+.hero-stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--light-mid);
+  display: block;
+  margin-top: 3px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  background: var(--charcoal);
+  color: var(--warm-white);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s;
+  font-weight: 500;
+}
+
+.btn-primary:hover { background: var(--accent); }
+
+.btn-ghost {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mid);
+  text-decoration: none;
+  border-bottom: 0.5px solid var(--charcoal);
+  padding-bottom: 2px;
+  transition: color 0.2s;
+  font-weight: 400;
+}
+
+.btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
+
+.hero-right {
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+}
+
+.hero-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgba(253,252,249,0.8);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  animation: nudge 2.2s ease-in-out infinite;
+}
+
+.hero-scroll-hint svg { width: 14px; height: 14px; }
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* ABOUT — rimpiamo con foto affiancata */
+.about {
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 480px;
+}
+
+.about-img {
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.about-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.about-content {
+  padding: 3.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--cream);
+}
+
+.about-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.about-content h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--charcoal);
+  margin-bottom: 1.2rem;
+}
+
+.about-content h2 em { font-style: italic; color: var(--accent); }
+
+.about-content p {
+  color: var(--mid);
+  font-size: 0.95rem;
+  line-height: 1.85;
+  margin-bottom: 0.85rem;
+  font-weight: 400;
+}
+
+.about-facts {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 0.5px solid var(--rule);
+}
+
+.about-fact strong {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--charcoal);
+  display: block;
+  line-height: 1;
+}
+
+.about-fact span {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--light-mid);
+  display: block;
+  margin-top: 4px;
+}
+
+/* SERVIZI */
+.services {
+  background: var(--warm-white);
+  padding: 3.5rem 2.5rem;
+}
+
+.services-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 2rem;
+  border-bottom: 0.5px solid var(--rule);
+  padding-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--charcoal);
+}
+
+.section-count {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--light-mid);
+  font-weight: 400;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 0.5px solid var(--rule);
+  border-left: 0.5px solid var(--rule);
+}
+
+.service-item {
+  padding: 2rem 1.5rem;
+  border-right: 0.5px solid var(--rule);
+  border-bottom: 0.5px solid var(--rule);
+  transition: background 0.2s;
+}
+
+.service-item:hover { background: var(--cream); }
+
+.service-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--accent-light);
+  line-height: 1;
+  margin-bottom: 0.8rem;
+}
+
+.service-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.18rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  margin-bottom: 0.6rem;
+}
+
+.service-desc {
+  font-size: 0.85rem;
+  color: var(--mid);
+  line-height: 1.75;
+  font-weight: 400;
+}
+
+/* GALLERY — slider con frecce rotonde sovraimposte */
+.gallery {
+  padding: 3.5rem 2.5rem;
+  background: var(--charcoal);
+}
+
+.gallery-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery .section-head { border-bottom-color: rgba(255,255,255,0.12); }
+.gallery .section-title { color: var(--warm-white); }
+.gallery .section-count { color: rgba(255,255,255,0.35); }
+
+/* Slider vero a slides intere con fade */
+.slider-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #111;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.45,0,0.2,1);
+}
+
+.slide {
+  flex: 0 0 100%;
+  position: relative;
+}
+
+.slide img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.slide-num {
+  position: absolute;
+  bottom: 1rem;
+  left: 1.2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: rgba(253,252,249,0.65);
+  background: rgba(0,0,0,0.3);
+  padding: 0.3rem 0.6rem;
+}
+
+/* Frecce rotonde semitrasparenti sopra le foto */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(253,252,249,0.22);
+  border: 1px solid rgba(253,252,249,0.35);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  z-index: 10;
+  transition: background 0.2s, border-color 0.2s;
+  padding: 0;
+}
+
+.slider-btn:hover {
+  background: rgba(253,252,249,0.38);
+  border-color: rgba(253,252,249,0.6);
+}
+
+.slider-btn svg { width: 18px; height: 18px; pointer-events: none; }
+
+.slider-btn.prev { left: 1rem; }
+.slider-btn.next { right: 1rem; }
+
+/* Dots */
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  padding: 1.2rem 0 0;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+  border: none;
+  padding: 0;
+}
+
+.dot.active {
+  background: var(--accent);
+  transform: scale(1.4);
+}
+
+/* CONTATTI */
+.contact {
+  background: var(--cream);
+  padding: 3.5rem 2.5rem;
+}
+
+.contact-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.contact-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: var(--charcoal);
+}
+
+.contact-left h2 em { font-style: italic; color: var(--accent); }
+
+.contact-left > p {
+  font-size: 0.95rem;
+  color: var(--mid);
+  line-height: 1.8;
+  margin-bottom: 1.8rem;
+  font-weight: 400;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.contact-row {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  border-top: 0.5px solid var(--rule);
+  padding: 1rem 0;
+}
+
+.contact-row:last-child { border-bottom: 0.5px solid var(--rule); }
+
+.contact-row-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--light-mid);
+  min-width: 80px;
+  padding-top: 2px;
+  font-weight: 500;
+}
+
+.contact-row-val {
+  font-size: 0.95rem;
+  color: var(--charcoal);
+  font-weight: 400;
+}
+
+.contact-row-val a {
+  color: var(--charcoal);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.contact-row-val a:hover { color: var(--accent); }
+
+.contact-social {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.social-link {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--warm-white);
+  background: var(--charcoal);
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  transition: background 0.2s;
+  font-weight: 500;
+}
+
+.social-link:hover { background: var(--accent); }
+
+.contact-right { display: flex; flex-direction: column; gap: 1.2rem; }
+
+.contact-map {
+  overflow: hidden;
+  height: 260px;
+  border: 0.5px solid var(--rule);
+}
+
+.contact-map iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: grayscale(1) contrast(0.88);
+}
+
+.contact-phone-big {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  background: var(--charcoal);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.contact-phone-big:hover { background: var(--accent); }
+
+.contact-phone-big svg { width: 20px; height: 20px; color: var(--warm-white); flex-shrink: 0; }
+
+.contact-phone-text { flex: 1; }
+
+.contact-phone-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(253,252,249,0.55);
+  display: block;
+  font-weight: 400;
+}
+
+.contact-phone-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--warm-white);
+  display: block;
+  line-height: 1.2;
+}
+
+/* FOOTER */
+footer {
+  background: var(--charcoal);
+  padding: 1.8rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  color: rgba(253,252,249,0.55);
+}
+
+.footer-copy {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.22);
+  letter-spacing: 0.08em;
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 3rem 1.5rem 2rem; }
+  .hero-right { min-height: 60vw; }
+
+  .about { grid-template-columns: 1fr; }
+  .about-img { height: 55vw; }
+  .about-content { padding: 2.5rem 1.5rem; }
+
+  .services { padding: 2.5rem 1.5rem; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+
+  .gallery { padding: 2.5rem 1.5rem; }
+  .slide img { height: 380px; }
+
+  .contact { padding: 2.5rem 1.5rem; }
+  .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+
+  footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+
+@media (max-width: 600px) {
+  .hero-stats { gap: 1.2rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .slide img { height: 280px; }
+  .about-facts { flex-direction: column; gap: 1rem; }
+}
 </style>
 </head>
 <body>
@@ -590,22 +715,36 @@
     <li><a href="#portfolio">Portfolio</a></li>
     <li><a href="#contatti">Contatti</a></li>
   </ul>
-  <a href="tel:+393887327356" class="nav-cta">Contattami</a>
+  <a href="tel:+393887327356" class="nav-cta">388 732 7356</a>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-left">
-    <p class="hero-eyebrow">Studio Fotografico — Cesano Maderno</p>
+    <p class="hero-eyebrow">Studio Fotografico &mdash; Cesano Maderno</p>
     <h1 class="hero-title">
       La luce<br>
       che <em>racconta</em><br>
       la tua storia
     </h1>
     <p class="hero-sub">
-      Fotografia professionale a Cesano Maderno e in tutta la Brianza. 
+      Fotografia professionale a Cesano Maderno e in tutta la Brianza.
       Ogni scatto nasce da un momento autentico, mai messo in scena.
     </p>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num">10+</span>
+        <span class="hero-stat-label">Anni di esperienza</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">500+</span>
+        <span class="hero-stat-label">Sessioni realizzate</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">5</span>
+        <span class="hero-stat-label">Servizi disponibili</span>
+      </div>
+    </div>
     <div class="hero-actions">
       <a href="#contatti" class="btn-primary">Prenota una sessione</a>
       <a href="#portfolio" class="btn-ghost">Vedi il portfolio</a>
@@ -617,35 +756,41 @@
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
         <path d="M8 3v10M4 9l4 4 4-4"/>
       </svg>
+      Scopri
     </a>
   </div>
 </section>
 
 <!-- ABOUT -->
-<section class="about" id="about">
-  <div>
-    <p class="about-label">Lo studio</p>
+<section id="about" class="about">
+  <div class="about-img">
+    <img src="2.jpg" alt="Studio Lucia Hazota">
   </div>
-  <div class="about-text">
+  <div class="about-content">
+    <p class="about-label">Lo studio</p>
     <h2>Fotografia come forma<br>di <em>ascolto</em></h2>
     <p>
-      Lucia Hazota lavora a Cesano Maderno dal cuore della Brianza. Il suo approccio si fonda 
-      sulla discrezione e sulla cura del dettaglio: ogni progetto inizia da una conversazione, 
+      Lucia Hazota lavora a Cesano Maderno dal cuore della Brianza. Il suo approccio si fonda
+      sulla discrezione e sulla cura del dettaglio: ogni progetto inizia da una conversazione,
       non da un preventivo.
     </p>
     <p>
-      Lo studio di Via Liberazione ospita sessioni in un ambiente su misura. 
-      Per lavori in esterno, Lucia porta il suo sguardo ovunque serva — un giardino, 
-      una piazza, un capannone industriale trasformato in set.
+      Lo studio di Via Liberazione ospita sessioni in un ambiente su misura.
+      Per lavori in esterno, Lucia porta il suo sguardo ovunque serva: un giardino,
+      una piazza, uno spazio industriale trasformato in set.
     </p>
+    <div class="about-facts">
+      <div class="about-fact">
+        <strong>Cesano Maderno</strong>
+        <span>Via Liberazione, 8</span>
+      </div>
+      <div class="about-fact">
+        <strong>Brianza</strong>
+        <span>Provincia MB</span>
+      </div>
+    </div>
   </div>
 </section>
-
-<div class="rule-section">
-  <div class="rule-line"></div>
-  <span class="rule-label">Servizi fotografici</span>
-  <div class="rule-line"></div>
-</div>
 
 <!-- SERVIZI -->
 <section class="services" id="servizi">
@@ -658,114 +803,64 @@
       <div class="service-item">
         <div class="service-num">01</div>
         <div class="service-name">Ritratto e famiglia</div>
-        <p class="service-desc">
-          Sessioni dedicate a momenti che meritano di essere conservati: 
-          nascite, compleanni, generazioni riunite.
-        </p>
+        <p class="service-desc">Sessioni dedicate a momenti che meritano di essere conservati: nascite, compleanni, generazioni riunite.</p>
       </div>
       <div class="service-item">
         <div class="service-num">02</div>
         <div class="service-name">Matrimoni</div>
-        <p class="service-desc">
-          Racconto fotografico completo del vostro giorno, 
-          dalla preparazione agli ultimi brindisi.
-        </p>
+        <p class="service-desc">Racconto fotografico completo del vostro giorno, dalla preparazione agli ultimi brindisi.</p>
       </div>
       <div class="service-item">
         <div class="service-num">03</div>
         <div class="service-name">Neonati e gravidanza</div>
-        <p class="service-desc">
-          Fotografia newborn e maternity realizzata con tempi distesi 
-          e massima attenzione alla sicurezza.
-        </p>
+        <p class="service-desc">Fotografia newborn e maternity realizzata con tempi distesi e massima attenzione alla sicurezza.</p>
       </div>
       <div class="service-item">
         <div class="service-num">04</div>
         <div class="service-name">Aziendale e corporate</div>
-        <p class="service-desc">
-          Headshot professionali, team, eventi e comunicazione visiva 
-          per aziende e professionisti.
-        </p>
+        <p class="service-desc">Headshot professionali, team, eventi e comunicazione visiva per aziende e professionisti.</p>
       </div>
       <div class="service-item">
         <div class="service-num">05</div>
         <div class="service-name">Prodotto e food</div>
-        <p class="service-desc">
-          Immagini per e-commerce, menu e campagne: fotografia di prodotto 
-          con luce naturale o in studio.
-        </p>
+        <p class="service-desc">Immagini per e-commerce, menu e campagne: fotografia di prodotto con luce naturale o in studio.</p>
       </div>
     </div>
   </div>
 </section>
 
-<div class="rule-section">
-  <div class="rule-line"></div>
-  <span class="rule-label">Portfolio</span>
-  <div class="rule-line"></div>
-</div>
-
-<!-- PORTFOLIO / GALLERY -->
+<!-- PORTFOLIO / GALLERY SLIDER -->
 <section class="gallery" id="portfolio">
-  <div class="section-head">
-    <h2 class="section-title">Alcuni lavori</h2>
-    <span class="section-count">Scorri per vedere</span>
-  </div>
-  <div class="gallery-scroll-wrap">
-    <div class="gallery-track" id="galleryTrack">
-      <div class="gallery-item">
-        <img src="1.jpg" alt="Fotografia 1" loading="lazy">
-        <span class="gallery-item-label">01</span>
-      </div>
-      <div class="gallery-item">
-        <img src="2.jpg" alt="Fotografia 2" loading="lazy">
-        <span class="gallery-item-label">02</span>
-      </div>
-      <div class="gallery-item">
-        <img src="3.jpg" alt="Fotografia 3" loading="lazy">
-        <span class="gallery-item-label">03</span>
-      </div>
-      <div class="gallery-item">
-        <img src="4.jpg" alt="Fotografia 4" loading="lazy">
-        <span class="gallery-item-label">04</span>
-      </div>
-      <div class="gallery-item">
-        <img src="5.jpg" alt="Fotografia 5" loading="lazy">
-        <span class="gallery-item-label">05</span>
-      </div>
-      <div class="gallery-item">
-        <img src="6.jpg" alt="Fotografia 6" loading="lazy">
-        <span class="gallery-item-label">06</span>
-      </div>
-      <div class="gallery-item">
-        <img src="7.jpg" alt="Fotografia 7" loading="lazy">
-        <span class="gallery-item-label">07</span>
-      </div>
-      <div class="gallery-item">
-        <img src="8.jpg" alt="Fotografia 8" loading="lazy">
-        <span class="gallery-item-label">08</span>
-      </div>
-      <div class="gallery-item">
-        <img src="9.jpg" alt="Fotografia 9" loading="lazy">
-        <span class="gallery-item-label">09</span>
-      </div>
-      <div class="gallery-item">
-        <img src="10.jpg" alt="Fotografia 10" loading="lazy">
-        <span class="gallery-item-label">10</span>
-      </div>
+  <div class="gallery-inner">
+    <div class="section-head">
+      <h2 class="section-title">Alcuni lavori</h2>
+      <span class="section-count" id="slideCounter">01 / 09</span>
     </div>
-    <div class="gallery-arrows">
-      <button class="gallery-btn" id="prevBtn" aria-label="Precedente">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-          <path d="M10 3L5 8l5 5"/>
+    <div class="slider-wrap" id="sliderWrap">
+      <div class="slides" id="slides">
+        <div class="slide"><img src="1.jpg" alt="Fotografia 1" loading="lazy"><span class="slide-num">01</span></div>
+        <div class="slide"><img src="2.jpg" alt="Fotografia 2" loading="lazy"><span class="slide-num">02</span></div>
+        <div class="slide"><img src="3.jpg" alt="Fotografia 3" loading="lazy"><span class="slide-num">03</span></div>
+        <div class="slide"><img src="4.jpg" alt="Fotografia 4" loading="lazy"><span class="slide-num">04</span></div>
+        <div class="slide"><img src="5.jpg" alt="Fotografia 5" loading="lazy"><span class="slide-num">05</span></div>
+        <div class="slide"><img src="6.jpg" alt="Fotografia 6" loading="lazy"><span class="slide-num">06</span></div>
+        <div class="slide"><img src="7.jpg" alt="Fotografia 7" loading="lazy"><span class="slide-num">07</span></div>
+        <div class="slide"><img src="8.jpg" alt="Fotografia 8" loading="lazy"><span class="slide-num">08</span></div>
+        <div class="slide"><img src="9.jpg" alt="Fotografia 9" loading="lazy"><span class="slide-num">09</span></div>
+      </div>
+      <!-- Frecce rotonde semitrasparenti sopra le foto -->
+      <button class="slider-btn prev" id="prevBtn" aria-label="Foto precedente">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11 4L6 9l5 5"/>
         </svg>
       </button>
-      <button class="gallery-btn" id="nextBtn" aria-label="Successiva">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-          <path d="M6 3l5 5-5 5"/>
+      <button class="slider-btn next" id="nextBtn" aria-label="Foto successiva">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7 4l5 5-5 5"/>
         </svg>
       </button>
     </div>
+    <div class="slider-dots" id="sliderDots"></div>
   </div>
 </section>
 
@@ -775,21 +870,19 @@
     <div class="contact-left">
       <h2>Parlami del<br>tuo <em>progetto</em></h2>
       <p>
-        Ogni lavoro inizia da una chiamata o un messaggio. 
+        Ogni lavoro inizia da una chiamata o un messaggio.
         Racconta cosa stai immaginando e troviamo insieme il modo di realizzarlo.
       </p>
       <div class="contact-details">
         <div class="contact-row">
           <span class="contact-row-label">Telefono</span>
-          <span class="contact-row-val">
-            <a href="tel:+393887327356">388 732 7356</a>
-          </span>
+          <span class="contact-row-val"><a href="tel:+393887327356">388 732 7356</a></span>
         </div>
         <div class="contact-row">
           <span class="contact-row-label">Indirizzo</span>
           <span class="contact-row-val">
             <a href="https://www.google.com/maps/place/?q=Via+Liberazione+8+20811+Cesano+Maderno" target="_blank" rel="noopener">
-              Via Liberazione, 8<br>20811 Cesano Maderno (MB)
+              Via Liberazione, 8 &mdash; 20811 Cesano Maderno (MB)
             </a>
           </span>
         </div>
@@ -803,15 +896,21 @@
         <a href="https://www.facebook.com/luciahazotafoto" target="_blank" rel="noopener" class="social-link">Facebook</a>
       </div>
     </div>
-    <div>
+    <div class="contact-right">
+      <a href="tel:+393887327356" class="contact-phone-big">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C8.5 21 3 15.5 3 6a2 2 0 0 1 2-2z"/>
+        </svg>
+        <div class="contact-phone-text">
+          <span class="contact-phone-label">Chiama ora</span>
+          <span class="contact-phone-num">388 732 7356</span>
+        </div>
+      </a>
       <div class="contact-map">
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2786.4!2d9.1496!3d45.6247!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4786bde9898a7537%3A0x779f1f77567d614d!2sVia%20Liberazione%2C%208%2C%2020811%20Cesano%20Maderno%20MB!5e0!3m2!1sit!2sit!4v1"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          title="Mappa studio Lucia Hazota"
-        ></iframe>
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Mappa studio Lucia Hazota"></iframe>
       </div>
     </div>
   </div>
@@ -819,40 +918,69 @@
 
 <!-- FOOTER -->
 <footer>
-  <span class="footer-name">Lucia Hazota — Studio Fotografico</span>
+  <span class="footer-name">Lucia Hazota &mdash; Studio Fotografico</span>
   <span class="footer-copy">Cesano Maderno, Provincia di Monza e della Brianza</span>
 </footer>
 
 <script>
-  const track = document.getElementById('galleryTrack');
-  const prev = document.getElementById('prevBtn');
-  const next = document.getElementById('nextBtn');
-  const step = 320;
+(function() {
+  const slides = document.getElementById('slides');
+  const total = slides.children.length;
+  const counter = document.getElementById('slideCounter');
+  const dotsWrap = document.getElementById('sliderDots');
+  let current = 0;
 
-  next.addEventListener('click', () => {
-    track.scrollBy({ left: step, behavior: 'smooth' });
+  // crea dots
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Vai alla foto ' + (i+1));
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function goTo(idx) {
+    current = (idx + total) % total;
+    slides.style.transform = 'translateX(-' + (current * 100) + '%)';
+    counter.textContent = pad(current + 1) + ' / ' + pad(total);
+    dotsWrap.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+  // swipe touch
+  let startX = 0;
+  const wrap = document.getElementById('sliderWrap');
+  wrap.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  wrap.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) goTo(dx < 0 ? current + 1 : current - 1);
   });
 
-  prev.addEventListener('click', () => {
-    track.scrollBy({ left: -step, behavior: 'smooth' });
-  });
-
-  // Fade-in on scroll
-  const observer = new IntersectionObserver((entries) => {
+  // fade-in al scroll
+  const obs = new IntersectionObserver((entries) => {
     entries.forEach(el => {
       if (el.isIntersecting) {
         el.target.style.opacity = '1';
         el.target.style.transform = 'translateY(0)';
+        obs.unobserve(el.target);
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.08 });
 
-  document.querySelectorAll('.service-item, .about-text, .about-label').forEach(el => {
+  document.querySelectorAll('.service-item, .about-content, .about-img, .contact-left, .contact-right').forEach(el => {
     el.style.opacity = '0';
-    el.style.transform = 'translateY(18px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.65s ease, transform 0.65s ease';
+    obs.observe(el);
   });
+})();
 </script>
 </body>
 </html>
+
